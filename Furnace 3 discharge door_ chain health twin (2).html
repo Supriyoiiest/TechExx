@@ -1,0 +1,251 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Furnace 3 discharge door: chain health twin</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8edf0;--fg:#14222b;--card:#f8fafb;--mut:#4d6069;--ac:#a85400;--bd:#c1ccd3;--ok:#16693f;--wn:#8f5a00;--no:#a8231b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16222b;--fg:#e6edf1;--card:#1e2d38;--mut:#9fb2bd;--ac:#f0a030;--bd:#33495a;--ok:#5fd09a;--wn:#f0b550;--no:#ff8a80}}
+:root[data-theme="dark"]{--bg:#16222b;--fg:#e6edf1;--card:#1e2d38;--mut:#9fb2bd;--ac:#f0a030;--bd:#33495a;--ok:#5fd09a;--wn:#f0b550;--no:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+h1,h2,h3{font-family:"Barlow Condensed",Arial Narrow,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:30px}h2{font-size:24px;margin:18px 0 8px}h3{font-size:19px}
+.sub{color:var(--mut);margin:4px 0 12px}
+nav{display:flex;gap:6px;margin:10px 0}nav button{flex:1;padding:10px 6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:500 15px Barlow,sans-serif;border-radius:6px}
+nav button[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#v{position:relative;height:clamp(380px,60vh,600px);border-radius:8px;overflow:hidden;background:#0f1a22}
+#v canvas.g{display:block;width:100%;height:100%}
+#hud{position:absolute;top:8px;left:8px;right:8px;padding:8px 10px;border-radius:6px;background:rgba(15,26,34,.78);color:#e6edf1;font-size:13px;line-height:1.35;pointer-events:none}
+#hud b{color:#f0b550}
+#pc{position:absolute;left:8px;right:8px;bottom:8px;width:calc(100% - 16px);height:78px;border-radius:6px;background:rgba(15,26,34,.78);pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ctl button{padding:9px 14px;border-radius:6px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);font:500 15px Barlow,sans-serif}
+.ctl button.s{background:none;color:var(--fg)}
+#v2{position:relative;height:clamp(340px,56vh,560px);border-radius:8px;overflow:hidden;background:#0f1a22}#v2 canvas{display:block;width:100%;height:100%}#hud2{position:absolute;top:8px;left:8px;right:8px;padding:8px 10px;border-radius:6px;background:rgba(15,26,34,.78);color:#e6edf1;font-size:13px;line-height:1.35;pointer-events:none}#hud2 b{color:#f0b550}.mt{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}@media(min-width:620px){.mt{grid-template-columns:repeat(4,1fr)}}.mt div{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:6px 9px}.mt small{display:block;color:var(--mut);font-size:12px}.mt b{font:600 17px "Barlow Condensed",sans-serif}.ctl select{padding:8px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:15px Barlow,sans-serif}.ctl label{display:flex;gap:5px;align-items:center;font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin:10px 0}
+.card p{margin:6px 0 0}.tag{display:inline-block;padding:1px 9px;border-radius:99px;border:1.5px solid;font-weight:500;font-size:14px;margin-left:8px;vertical-align:2px}
+.go{color:var(--ok)}.mod{color:var(--wn)}.pil{color:var(--no)}
+svg{width:100%;height:auto;max-width:520px;display:block;margin:auto}
+.b{fill:var(--card);stroke:var(--bd);stroke-width:1.5}.b.k{stroke:var(--ac);stroke-width:2.5}
+.t{fill:var(--fg);font:500 12px Barlow,sans-serif}.t.h{font:600 14px "Barlow Condensed",sans-serif}.ar{stroke:var(--mut);stroke-width:1.6;fill:none}
+.calc label{display:block;margin:8px 0}.calc input[type=range]{width:100%}
+#out{font-weight:500}small,.n{color:var(--mut);font-size:14px}
+</style></head><body><main>
+<h1>Furnace 3 discharge door: chain health twin</h1>
+<p class="sub">HSM reheating furnace 3. Scaled to drawing 438550: 1.9 m stroke, 125 mm/s, door as a top-hinged flap. Pressure, flow and tension are computed.</p>
+<nav><button data-t="twin" aria-selected="true">3D twin</button><button data-t="det" aria-selected="false">Chain detail</button><button data-t="arch" aria-selected="false">Block diagram</button><button data-t="rev" aria-selected="false">Viability</button></nav>
+
+<section id="twin">
+<div id="v"><div id="hud" aria-live="polite"></div><canvas id="pc"></canvas></div>
+<div id="m" class="mt"></div><div class="ctl"><button id="bP">Pause</button><select id="sp"><option value="1">1× real time</option><option value="4">4×</option><option value="10" selected>10×</option><option value="20">20×</option></select><button id="bR" class="s">Reset</button></div><div class="ctl"><b>Inject wear:</b><button id="bZ1" class="s">door end</button><button id="bZ2" class="s">sprocket</button><button id="bZ3" class="s">run or drop</button></div><div class="ctl">
+<label><input type="checkbox" id="l1" checked>Hydraulic + pin sensors</label><label><input type="checkbox" id="l2" checked>Door-end scanner array</label><label><input type="checkbox" id="l3" checked>Alloy strip</label></div>
+<p class="n">Drag to orbit, pinch to zoom. Everything is in real units: a 1.9 m stroke at 125 mm/s takes about 15 s, and the cycle runs 63 s. Pressure, flow and chain tension come from statics, and the dashed line is the physics model the alarm compares against. Inject wear in a zone to see which sensor catches it: pressure residual at the sprocket, pin stations on the run and drop, the closed-door scan at the door end. Links turn green once checked this cycle; switch layers off to see the blind spots.</p>
+</section>
+
+<section id="det" hidden><div id="v2"><div id="hud2" aria-live="polite"></div></div>
+<div id="m2" class="mt"></div>
+<div class="ctl"><button id="d2P">Pause</button><select id="d2S"><option value="1">1× real time</option><option value="4">4×</option><option value="10" selected>10×</option></select><button id="d2R" class="s">Reset</button></div>
+<div class="ctl"><b>Inject:</b><button id="d2a" class="s">worn pin</button><button id="d2b" class="s">broken plate</button><button id="d2c" class="s">pin walk-out</button></div>
+<h2>How both sides of the chain are monitored</h2>
+<p>The sprocket has 24 teeth, so its quarter wrap holds exactly <b>6 links</b> at any moment (cyan). Each strand is a laced leaf chain with 6 plate rows, 3 from each neighbouring link, and the sprocket teeth enter the gaps between the rows. Lacing, plate size and pin size are my assumptions until I see the chain detail sheet.</p>
+<p><b>Across the width.</b> The red laser line scanner above the chain reads all 12 plate rows (2 strands × 6) at once and shows a missing or broken plate. <b>Both sides.</b> The blue side scanners on each outer side, plus a centre unit between the strands, read both ends of every pin. That gives the pitch on the left and right separately, the pin protrusion, and whether the cotter is still there. If the two sides disagree, the pin is bent or worn on one side, or the strand is skewed. <b>On the sprocket.</b> The green cameras watch the 6 engaged links, so pins seating in the tooth gaps are checked while they carry load.</p>
+<p>Limits: these scanners see surfaces and positions, not cracks inside the pin hole, so eddy-current or ultrasonic checks at planned stops stay in the plan. Everything is non-contact, behind purged windows, because scale and grit are abrasive. Sensor positions and the alarm limits (1.0% pitch alarm, 0.8 mm side difference; replacement limit 2%, to confirm with the chain supplier) are my assumptions.</p></section>
+<section id="arch" hidden><h2>Block diagram</h2><svg id="bd" viewBox="0 0 366 466" role="img" aria-label="Block diagram from field sensors to maintenance decision"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--mut)"/></marker></defs></svg>
+<p class="n">Outlined boxes are where the decisions are made. Everything in the hot zone stays passive; the analytics and the people sit outside it.</p></section>
+
+<section id="rev" hidden>
+<h2>Review as head of operations and VP operations</h2>
+<div class="card"><h3>The trend is the headline</h3><p>Chain life went from more than 12 months, to about 6.6 months (15 Sep 2025 to 4 Apr 2026), to about 4.5 months (to 18 Aug 2026). Each replacement lasted less than the last, which points to a cause built into the replacement parts, matching the report’s hardness mismatch. A VP will ask why we detect a failure we could remove, so lead with Phase 0.</p></div>
+<div class="card"><h3>Phase 0: remove the cause<span class="tag go">Go</span></h3><p>Specify pin and plate hardness as a matched pair with the chain supplier and verify per batch, check pin-hole quality on incoming chain, review lubrication and heat shielding at the door, add end-of-stroke cushioning to cut impact load, and set chain tension. Cheapest step with the biggest effect. I haven’t seen the full scientific services report, so confirm these against it.</p></div>
+<div class="card"><h3>1. Pressure sensor + RL<span class="tag go">Go, reframed</span></h3><p>Low cost, nothing new in the hot zone. Pressure alone cannot say where, so add a stroke encoder: a worn link then shows as a bump at the same stroke position every cycle, which localises it to a few links (try it in the twin). Reinforcement learning is the wrong tool here: you have two failures and no labelled data. Use the physics model plus anomaly detection, and keep RL for training in a simulator if you want it in the story.</p></div>
+<div class="card"><h3>2. Robot UT at the link ±1<span class="tag mod">Replaced</span></h3><p>The robot is out of the design. A robot beside a hot, scaled chain adds maintenance, a stuck-robot risk and heat exposure, and I found no industry example on lift chains. Fixed pin stations and a fixed door-end scanner array do the measuring; a technician with a handheld pitch gauge and UT confirms at planned stops. Replace the chain at 2% or the supplier’s limit, whichever is lower.</p></div>
+<div class="card"><h3>3. Conductive alloy strip<span class="tag pil">Pilot only</span></h3><p>Conductivity drops as temperature rises, a strip on a moving chain needs slip rings or wireless, and a break-wire only trips once the crack has already cut it, so it warns late rather than catching minor deformation. Prove it on a spare link on a bench. A break-wire on a sacrificial link, or eddy-current sensing of pin clearance, are stronger variants.</p></div>
+<div class="card"><h3>What the assembly drawing adds</h3><p>Rexroth cylinder, 140 mm bore, 90 mm rod, 1,900 mm stroke, 125 mm/s, door weight 2 × 8,900 kg. The twin is scaled so the stroke is exactly 1.9 m, and every number it shows is computed: door torque about the hinge sets chain tension, tension over the 90 cm² rod-side area plus friction sets pressure, and speed times area sets flow (about 68 L/min). <b>Correction:</b> I earlier quoted about 194 bar from a straight lift. A top-hinged flap needs less. Peak rod-side pressure is about 57 bar if 8,900 kg is the whole door and about 109 bar if it is 17,800 kg, including seal friction. Door height, mass, chain pitch (100 mm assumed), sprocket size, the 6 × elongation wear-to-force coefficient and the top hinge edge are assumptions to confirm.</p></div>
+<div class="card"><h3>Complete chain coverage</h3><p>A pressure bump only sees links that pass a sprocket. In the twin the chain splits into three zones. <b>Door-end links</b> (the first 1.9 m or so) never reach a sprocket, so a fixed scanner array views them while the door is closed. <b>Sprocket-passing links</b> are covered by the pressure signature. <b>Run and drop links</b> pass pin-sensing stations placed no further apart than the stroke, so every link passes one each cycle. For the real chain the stroke is 1.9 m, so stations go at most 1.9 m apart. I still need the real chain length to count them.</p></div>
+<div class="card"><h3>Industrial soundness checklist</h3><p>The cylinder tilts about its base pivot as it pulls the chain, so sensors sit on the manifold and the sprocket shaft, never on the rod. The hydraulic power pack stays beside the furnace, out of the slab path and radiant heat, with fire-resistant fluid (water-glycol or HFDU) worth confirming for this area. Monitoring is read-only: transducers on test points, signals into the PLC, door interlocks untouched. Use 4–20 mA, IP67 parts, pin sensors on the beam above the chain, air-purged and shielded from heat. Alarms start advisory, need two consecutive cycles to trigger, and raise a SAP PM notification.</p></div>
+<div class="card"><h3>Head of operations lens</h3><p>Can the shift crew act on an alarm without a data scientist? Does it fit planned stops, lock-out and hot-work rules? Does anything new sit where heat and scale will kill it? All three phases pass these; no robot is in the design.</p></div>
+<div class="card calc"><h3>VP lens: payback</h3>
+<p class="n">Spend and effect figures are my placeholders. Replace them with quotes and your plant’s real downtime cost.</p>
+<label>Failures per year today: <b id="vF"></b><input type="range" id="cF" min="1" max="4" step=".1" value="2.7"></label>
+<label>Downtime per failure (hours): <b id="vh"></b><input type="range" id="ch" min="4" max="24" step="1" value="12"></label>
+<label>Loss per furnace-stop hour (₹ lakh): <b id="vc"></b><input type="range" id="cc" min="1" max="20" step="1" value="8"></label>
+<label><input type="checkbox" class="ph" checked> Phase 0 root cause (₹8 lakh, cuts losses 45%)</label>
+<label><input type="checkbox" class="ph" checked> Phase 1 pressure + encoder analytics (₹12 lakh, 40%)</label>
+<label><input type="checkbox" class="ph"> Phase 2 pin stations, door-end scanner array, handheld gauge (₹25 lakh, 15%)</label>
+<p id="out"></p></div>
+<div class="card"><h3>Exhibition rig</h3><p>A 1:8 desk version is physically buildable: a syringe-hydraulic cylinder or linear actuator pulling a 3D-printed chain over two sprockets, a 0 to 10 bar transducer and stroke encoder on an ESP32, one deliberately loose link, and a fixed time-of-flight scanner array at the door-end links. Indicative cost ₹25,000 to 40,000. The twin now follows the full assembly drawing; chain pitch is still approximate, so send the chain detail sheet to refine it.</p></div>
+</section></main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $=s=>document.querySelector(s),sec=$('#twin');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x==b));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=b.dataset.t);if(b.dataset.t=='twin')resize();if(b.dataset.t=='det'&&window.detResize)detResize()});
+/* block diagram */
+const BX=[[10,10,165,50,['S1 pressure + shaft encoder','+ cylinder tilt sensor']],[185,10,165,50,['Pin-pass stations (3)','+ door-end scanner']],[10,90,340,44,['PLC + edge gateway','existing Level-1 automation']],[10,164,340,66,['Analytics','pressure signature indexed by stroke position','coverage map: every link checked per stroke'],1],[10,260,165,50,['Alert to SAP PM','notification + work order']],[185,260,165,50,['Inspection','handheld gauge and UT at stops']],[10,340,340,46,['Decision','replace link / plan at stop / run'],1],[10,416,340,40,['Findings logged as labelled wear data']]];
+let s='';BX.forEach(([x,y,w,h,L,k])=>{s+=`<rect class="b${k?' k':''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`;const y0=y+h/2-(L.length-1)*8+4;L.forEach((t,i)=>s+=`<text class="t${i||L.length==1?'':' h'}" x="${x+w/2}" y="${y0+i*16}" text-anchor="middle">${t}</text>`)});
+[[92,60,90],[267,60,90],[180,134,164],[92,230,260],[267,230,260],[92,310,340],[267,310,340],[180,386,416]].forEach(([x,a,b])=>s+=`<path class="ar" d="M${x} ${a}V${b-2}" marker-end="url(#ah)"/>`);
+s+='<path class="ar" d="M350 436H360V197H352" marker-end="url(#ah)"/>';$('#bd').insertAdjacentHTML('beforeend',s);
+/* calculator */
+const PH=[[8,.45],[12,.4],[25,.15]],fm=v=>v>=100?'₹'+(v/100).toFixed(2)+' crore':'₹'+v.toFixed(0)+' lakh';
+function calc(){const F=+$('#cF').value,h=+$('#ch').value,c=+$('#cc').value;$('#vF').textContent=F;$('#vh').textContent=h;$('#vc').textContent=c;const base=F*h*c;let k=1,cost=0;document.querySelectorAll('.ph').forEach((x,i)=>{if(x.checked){k*=1-PH[i][1];cost+=PH[i][0]}});const sv=base*(1-k);$('#out').textContent=`Loss today ${fm(base)} a year. Selected phases save about ${fm(sv)} a year for ${fm(cost)} spent`+(sv>0?`, payback ${(cost/(sv/12)).toFixed(1)} months.`:'.')}
+document.querySelectorAll('#cF,#ch,#cc,.ph').forEach(e=>e.oninput=calc);calc();
+/* 3D twin */
+const host=$('#v'),R=.35,yS=3.2,P=0.089934,Hd=1.35,hy=1.55,xh=-.6,xa=1.3,X2=4.7,XR=X2+R,Lv=.4,ARC=Math.PI*R/2,T=9;
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.domElement.className='g';host.prepend(ren.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x0f1a22);sc.fog=new THREE.Fog(0x0f1a22,16,32);
+const cam=new THREE.PerspectiveCamera(42,1,.1,60);cam.position.set(2.7,3.6,13);
+const ct=new THREE.OrbitControls(cam,ren.domElement);ct.target.set(2.7,1.8,0);ct.enableDamping=true;ct.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;ct.autoRotateSpeed=.5;ct.addEventListener('start',()=>ct.autoRotate=false);
+sc.add(new THREE.HemisphereLight(0xcfe3f0,0x20150c,.9));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(4,8,6);sc.add(dl);
+const fl=new THREE.PointLight(0xff7a1a,1.6,6);fl.position.set(-.35,1,.2);sc.add(fl);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.6,roughness:.45},o));
+const box=(w,h,d,m,x,y,z,g=sc)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o};
+const cyl=(r,l,m,x,y,z,ax,g=sc,n=20)=>{const ge=new THREE.CylinderGeometry(r,r,l,n);if(ax=='x')ge.rotateZ(Math.PI/2);if(ax=='z')ge.rotateX(Math.PI/2);const o=new THREE.Mesh(ge,m);o.position.set(x,y,z);g.add(o);return o};
+const steel=M(0x56656f),dark=M(0x2c3a44,{metalness:.3}),mN=M(0x9aa5ad),mW=M(0xff3b30,{emissive:0xaa1108}),mS=M(0xffb020,{emissive:0x7a4a00}),pinM=M(0x59636a);
+const Hx=X2-xa,TH=Math.PI/2,flm=M(0x24343f,{metalness:.2,roughness:.9}),P0=[XR+.25,-.9],Lb=1.85,STQ=[1,2.6,4.3];
+box(8.6,.1,5,flm,.3,-.05,0);box(3.5,.1,5,flm,7.25,-.05,0);box(1,.1,1.2,dark,XR+.2,-.95,0);box(.5,.2,.7,dark,P0[0],P0[1]-.12,0);
+box(1.7,3.4,2.2,M(0x5a3a2a,{metalness:.1,roughness:.95}),xh-.9,1.7,0);
+const glow=new THREE.Mesh(new THREE.PlaneGeometry(.95,Hd),new THREE.MeshBasicMaterial({color:0xff8a1f}));glow.rotation.y=TH;glow.position.set(xh-.04,hy-Hd/2,0);sc.add(glow);
+for(let i=0;i<9;i++)cyl(.06,1.1,steel,-.3+i*.45,.34,0,'z');
+const slab=box(1.6,.2,.8,M(0xff7a1a,{emissive:0xc04800,metalness:.2,roughness:.6}),-1.3,.5,0);slab.visible=false;
+const pivot=new THREE.Group();pivot.position.set(xh,hy,0);sc.add(pivot);box(.06,Hd,.95,M(0x6e7b85),0,-Hd/2,0,pivot);box(.1,.1,1.1,steel,0,0,0,pivot);box(.12,.1,.3,steel,0,-Hd+.05,0,pivot);
+[.6,2,4,5.4].forEach(x=>[-.32,.32].forEach(z=>box(.12,3.2,.12,steel,x,1.6,z)));
+[1.3,4.7].forEach(x=>[-.32,.32].forEach(z=>box(1.9,.14,.12,steel,x,3.05,z)));
+box(3.4,.1,.5,dark,3,3.38,0);
+const spr=[xa,X2].map(x=>{const g=new THREE.Group();g.position.set(x,yS,0);sc.add(g);cyl(.04,.7,steel,0,0,0,'z',g);[-.12,.12].forEach(z=>cyl(R,.05,M(0x7b8790,{flatShading:true}),0,0,z,'z',g,14));return g});
+const cg=new THREE.Group();cg.position.set(P0[0],P0[1],0);sc.add(cg);cyl(.2,Lb,M(0x1f5f8b,{metalness:.5}),0,Lb/2,0,'y',cg);
+const rod=cyl(.06,1,M(0xd5dce0,{metalness:.9,roughness:.2}),0,Lb,0,'y',cg),cl=box(.3,.16,.3,steel,XR,2.8,0);
+box(.3,.9,.4,dark,7.2,.45,.2);const led=new THREE.Mesh(new THREE.SphereGeometry(.04),new THREE.MeshBasicMaterial({color:0x3ddc84}));led.position.set(7.2,.8,.41);sc.add(led);
+/* hydraulic power pack beside the furnace, out of the slab path */
+box(1.5,.8,.9,M(0x2c5b7a,{metalness:.4}),-.6,.4,-2.3);cyl(.22,.7,M(0x5a6872),.7,.35,-2.3,'x');cyl(.14,.9,M(0xd9822b),-1.6,.45,-2.3,'y');box(.4,.3,.4,steel,1.3,.3,-2.3);
+const hose=(dz,c)=>{const cv=new THREE.CatmullRomCurve3([[1.5,.5,-2.3],[XR+.7,.3,-2.3],[XR+.7,.3,-.1],[P0[0]+.1,P0[1]+.4,0]].map(v=>new THREE.Vector3(v[0],v[1],v[2]+dz)));sc.add(new THREE.Mesh(new THREE.TubeGeometry(cv,40,.035,6),M(c,{metalness:.1,roughness:.7})))};hose(0,0xd9822b);hose(.12,0x2b7fd9);
+/* chain geometry: door bottom edge B swings on a top hinge; leg runs tangent to the first sprocket */
+function geo(f){const B=[xh+Hd*Math.sin(f),hy-Hd*Math.cos(f)],wx=xa-B[0],wy=yS-B[1],rho=Math.hypot(wx,wy),th=Math.atan2(wy,wx)+Math.acos(-R/rho),L=Math.sqrt(rho*rho-R*R),A=R*(th-TH);return{B,L,A,th,S:L+A,T:[xa+R*Math.cos(th),yS+R*Math.sin(th)]}}
+function solve(S){let a=0,b=TH;for(let i=0;i<30;i++){const m=(a+b)/2;if(geo(m).S>S)a=m;else b=m}return(a+b)/2}
+function pt(s,g){if(s<g.L){const k=s/g.L;return[g.B[0]+(g.T[0]-g.B[0])*k,g.B[1]+(g.T[1]-g.B[1])*k,Math.atan2(g.T[1]-g.B[1],g.T[0]-g.B[0])]}
+let u=s-g.L;if(u<g.A){const q=g.th-u/R;return[xa+R*Math.cos(q),yS+R*Math.sin(q),Math.atan2(-Math.cos(q),Math.sin(q))]}
+u-=g.A;if(u<Hx)return[xa+u,yS+R,0];u-=Hx;if(u<ARC){const q=TH-u/R;return[X2+R*Math.cos(q),yS+R*Math.sin(q),-u/R]}u-=ARC;return[XR,yS-u,-TH]}
+const G0=geo(0),S0=G0.S,E=S0-geo(TH).S,NL=Math.ceil((S0+Hx+ARC+Lv)/P),links=[[],[]],mSc=M(0x6fd08c,{emissive:0x0a5a2a}),scn=new Uint8Array(NL),rp=new Float32Array(NL).map((_,i)=>i*P-S0);let wr=false;
+[-.12,.12].forEach((z,s)=>{for(let i=0;i<NL;i++){const g=new THREE.Group(),pl=box(P*.93,.07,.05,mN,0,0,0,g);cyl(.02,.1,pinM,P/2,0,0,'z',g,10);g.userData.z=z;sc.add(g);links[s].push({g,pl})}});
+function hl(i,m,s){links.forEach((a,j)=>{if(a[i]&&(s==null||s==j))a[i].pl.material=m})}
+const g1=new THREE.Group(),g2=new THREE.Group(),g3=new THREE.Group();sc.add(g1,g2,g3);
+const sm=M(0x2bb3ff,{emissive:0x0a5a8a}),yl=M(0xffd23f,{emissive:0x806000});cyl(.06,.28,sm,XR+.7,.5,-1.2,'y',g1);box(.14,.14,.14,sm,XR+.7,.35,-1.2,g1);box(.16,.16,.16,sm,X2,yS,.45,g1);
+STQ.forEach(q=>{const[x,y]=q<Hx?[xa+q,yS+R+.16]:[XR+.17,yS-(q-Hx-ARC)];box(.1,.1,.1,yl,x,y,-.12,g1);box(.1,.1,.1,yl,x,y,.12,g1)});
+g1.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(XR+.7,.62,-1.2),new THREE.Vector3(7,.7,-.5),new THREE.Vector3(7.2,.9,.2)]),new THREE.LineBasicMaterial({color:0x2bb3ff})));
+[.6,1.4,2.2].forEach(s=>{const[x,y]=pt(s,G0);box(.3,.3,.3,steel,x,y,.75,g2);cyl(.02,.6,M(0xff4030,{emissive:0xaa1108}),x,y,.45,'z',g2,8)});
+const copper=M(0xb87333,{metalness:.9,roughness:.3}),strip=box(1,.02,.03,copper,0,0,.2,g3);
+/* real-unit scaling: the scene is built in model units and scaled so the stroke is exactly 1.9 m */
+const root=new THREE.Group();[...sc.children].filter(o=>!o.isLight).forEach(o=>root.add(o));const SCL=1.9/E;root.scale.setScalar(SCL);sc.add(root);
+/* physics: statics of a top-hinged flap, Rexroth 140/90 cylinder, 125 mm/s */
+const hud=$('#hud'),pc=$('#pc'),cx=pc.getContext('2d'),setH=(a,b)=>hud.innerHTML='<b>'+a+'</b><br>'+b,
+g9=9.81,MASS=17800,AA=Math.PI/4*(.14*.14-.09*.09),ETA=.97*.97,FS=2000,PB=3,VM=.125,TAU=1,ER=E*SCL,DU=ER/VM+TAU,HO=22,DW=9,TC=DW+2*DU+HO,PMM=P*SCL*1000,gs=()=>(Math.random()+Math.random()+Math.random()-1.5)*2;
+const trap=t=>{if(t<=0)return 0;if(t>=DU)return ER;if(t<TAU)return VM*t*t/(2*TAU);if(t<DU-TAU)return VM*TAU/2+VM*(t-TAU);const u=DU-t;return ER-VM*u*u/(2*TAU)};
+const dAt=t=>t<DW?0:t<DW+DU?trap(t-DW):t<DW+DU+HO?ER:t<TC?ER-trap(t-DW-DU-HO):0;
+let tc=0,acc=0,play=true,ts=10,fault=null,insp=false,est=null,conf=false,pk=null,wr2=false,dprev=0,cyc=0,last=performance.now(),cT=0,sc2=false,tm=0,S={d:0,f:0,G:G0,v:0,p:0,pm:0,Tn:0},buf=[],mbuf=[];
+function trig(k,src,m){est=k;insp=true;const w=fault.s?'B':'A';setH(src=='pressure'?'Pressure residual +'+m.toFixed(1)+' bar at stroke '+(S.d*1000).toFixed(0)+' mm':'Pitch '+m.toFixed(1)+' mm at the '+src,'Link #'+k+(src=='pressure'?', strand to be found':', strand '+w)+'. Door parks closed, then a technician checks #'+(k-1)+' to #'+(k+1)+'.')}
+function step(h){
+if(!(insp&&wr2&&tc>=3)){tc+=h;if(tc>=TC){tc-=TC;cyc++;scn.fill(0);sc2=false;if(fault){fault.n++;if(insp)wr2=true;else if(fault.n>=2)setH('Not detected','No active sensor covers this link. Switch on the layer that covers it.')}}}
+const dr=dAt(tc),dm=dr/SCL,v=(dr-dprev)/h;dprev=dr;
+const f=solve(S0-dm),G=geo(f),B=G.B,ux=(G.T[0]-B[0])/G.L,uy=(G.T[1]-B[1])/G.L,dp=Math.abs((B[0]-xh)*uy-(B[1]-hy)*ux),Tn=MASS*g9*.5*Hd*Math.sin(f)/Math.max(dp,.05);
+const F=v>.005?Tn/ETA+FS:v<-.005?Math.max(0,Tn*ETA-FS):Tn,pm=F/AA/1e5+PB;
+let bump=0;if(fault){const uk=fault.k*P-G.L;bump=6*fault.eps*Tn*Math.exp(-Math.pow((uk-G.A/2)/.08,2))*(v>.005?1:.4)/AA/1e5}
+const p=pm+bump+.6*gs();buf.push(p);mbuf.push(pm);if(buf.length>1200){buf.shift();mbuf.shift()}
+const r=p-pm,th=Math.max(2.5,.05*pm);
+if(fault&&!insp&&g1.visible&&v>.01){if(r>th){if(!pk||r>pk.r)pk={r,d:dm+gs()*.0005/SCL}}else if(pk&&r<th*.5){const g=geo(solve(S0-pk.d));trig(Math.round((g.S-g.A/2)/P),'pressure',pk.r);pk=null}}
+for(let i=0;i<NL;i++){const rr=i*P-G.S;if(g1.visible){for(const q of STQ)if((rp[i]-q)*(rr-q)<0){scn[i]=1;if(fault&&!insp&&i==fault.k){const m=PMM*(1+fault.eps)+.15*gs();if(m>PMM*1.01)trig(i,'pin station',m)}}const u=i*P-G.L;if(u>=0&&u<=G.A)scn[i]=1}rp[i]=rr}
+if(g2.visible&&dr==0&&tc>=2&&!sc2){sc2=true;const LZ=geo(TH).L;for(let i=0;i<NL;i++)if(i*P<=LZ)scn[i]=1;if(fault&&!insp&&fault.k*P<=LZ){const m=PMM*(1+fault.eps)+.15*gs();if(m>PMM*1.01)trig(fault.k,'door-end scanner array',m)}}
+S={d:dr,dm,f,G,v,p,pm,Tn}}
+const MT=['Stage','Cycle time','Stroke','Chain speed','Door angle','Cylinder tilt','Rod-side pressure','Flow and tension'];$('#m').innerHTML=MT.map((n,i)=>'<div><small>'+n+'</small><b id="mt'+i+'">-</b></div>').join('');
+const sv=(i,x)=>$('#mt'+i).textContent=x;
+function reset(){links.forEach(a=>a.forEach(l=>l.pl.material=mN));copper.emissive.setHex(0);fault=null;insp=false;est=null;conf=false;pk=null;wr2=false;cT=0;sc2=false;cyc=0;tc=0;scn.fill(0);setH('Cycle running','Healthy chain. Inject wear in a zone and watch which sensor catches it.')}
+const inj=z=>{if(fault)return;const s=z==0?[.35,1.5]:z==1?[2.2,3.3]:[S0+.5,S0+Hx+.5];fault={k:Math.round((s[0]+Math.random()*(s[1]-s[0]))/P),eps:.012+Math.random()*.028,s:Math.random()<.5?0:1,n:0};setH('Worn link injected','Zone: '+['door end','sprocket','run or drop'][z]+'. The link and its strand are hidden; elongation is 2 to 4%.')};
+$('#bZ1').onclick=()=>inj(0);$('#bZ2').onclick=()=>inj(1);$('#bZ3').onclick=()=>inj(2);$('#bR').onclick=reset;
+$('#bP').onclick=e=>{play=!play;e.target.textContent=play?'Pause':'Play'};$('#sp').onchange=e=>ts=+e.target.value;
+$('#l1').onchange=e=>g1.visible=e.target.checked;$('#l2').onchange=e=>g2.visible=e.target.checked;$('#l3').onchange=e=>g3.visible=e.target.checked;
+function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w)return;ren.setSize(w,h);cam.aspect=w/h;cam.position.z=w<500?18:13;cam.updateProjectionMatrix();pc.width=w*2;pc.height=156}
+addEventListener('resize',resize);resize();reset();
+function frame(now){requestAnimationFrame(frame);if(sec.hidden)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+if(play){acc+=dt*ts;let n=0;while(acc>=.05&&n++<30){step(.05);acc-=.05}}
+const{dm,f,G}=S;pivot.rotation.z=f;glow.visible=f>.05;
+const th=tc-(DW+DU),so=th>2&&th<HO&&S.d>=ER-1e-6;slab.visible=so;slab.position.x=-1.3+Math.min(3.8,Math.max(0,th-2)*.5/SCL);
+spr.forEach(g=>g.rotation.z=-dm/R);
+links.forEach(a=>a.forEach((l,i)=>{const[x,y,an]=pt(i*P,G);l.g.position.set(x,y,l.g.userData.z);l.g.rotation.z=an;const m=l.pl.material;if(m===mN||m===mSc)l.pl.material=scn[i]?mSc:mN}));
+const ye=yS-Lv-dm,dx=XR-P0[0],dy=ye-P0[1],ds=Math.hypot(dx,dy),tilt=Math.atan2(-dx,dy);cg.rotation.z=tilt;rod.scale.y=ds-Lb;rod.position.y=(Lb+ds)/2;cl.position.y=ye;
+strip.position.set((G.B[0]+G.T[0])/2,(G.B[1]+G.T[1])/2,.2);strip.rotation.z=Math.atan2(G.T[1]-G.B[1],G.T[0]-G.B[0]);strip.scale.x=G.L;
+if(insp&&wr2&&tc>=3&&!conf){if(!cT)cT=now;const w=fault.s?'B':'A',pw=PMM*(1+fault.eps),pi=i=>(i==fault.k?pw:PMM).toFixed(1);
+if(now-cT<3000)setH('Technician at the stop','Handheld pitch gauge on #'+(est-1)+' to #'+(est+1)+', both strands.');
+else{conf=true;[est-1,est+1].forEach(i=>hl(i,mS));hl(fault.k,mW,fault.s);setH('Gauge: link #'+fault.k+', strand '+w+', pitch +'+(fault.eps*100).toFixed(1)+'%','Strand '+w+' (nominal '+PMM.toFixed(1)+' mm): #'+(est-1)+' '+pi(est-1)+', <b>#'+est+' '+pi(est)+'</b>, #'+(est+1)+' '+pi(est+1)+'. Other strand nominal. Decision: '+(fault.eps>=.02?'replace now, at or over the 2% limit.':fault.eps>=.015?'plan replacement at the next stop (1.5 to 2%).':'keep running and re-measure next shift.')+(g3.visible?' Strip resistance +'+(4+fault.eps*100).toFixed(1)+'%.':''));if(g3.visible)copper.emissive.setHex(0x992211)}}
+led.material.color.setHex(insp?0xff453a:0x3ddc84);
+if(now-tm>150){tm=now;const Q=AA*Math.abs(S.v)*6e4;sv(0,tc<DW?(insp&&wr2?'Inspection hold':'Closed, chain scan'):tc<DW+DU?'Door opening':tc<DW+DU+HO?'Open, slab out':'Door closing');sv(1,tc.toFixed(0)+' / '+TC.toFixed(0)+' s');sv(2,(S.d*1000).toFixed(0)+' / 1900 mm');sv(3,(S.v*1000).toFixed(0)+' mm/s');sv(4,(f*180/Math.PI).toFixed(1)+'°');sv(5,(tilt*180/Math.PI).toFixed(1)+'°');sv(6,S.p.toFixed(1)+' bar');sv(7,Q.toFixed(0)+' L/min, '+(S.Tn/2000).toFixed(0)+' kN per strand')}
+const W=pc.width,H=pc.height,Y=v=>H-Math.min(1,v/160)*H,X=i=>i/1199*W;cx.clearRect(0,0,W,H);cx.lineWidth=2;cx.setLineDash([8,6]);cx.strokeStyle='#f0a030';cx.beginPath();mbuf.forEach((v,i)=>i?cx.lineTo(X(i),Y(v)):cx.moveTo(X(i),Y(v)));cx.stroke();cx.setLineDash([]);
+cx.strokeStyle='#5fd0ff';cx.beginPath();buf.forEach((v,i)=>i?cx.lineTo(X(i),Y(v)):cx.moveTo(X(i),Y(v)));cx.stroke();
+let cn=0;scn.forEach(v=>cn+=v);cx.fillStyle='#cfe0ea';cx.font='22px sans-serif';cx.fillText('Rod-side pressure: measured (solid), physics model (dashed)',10,24);cx.fillText('Chain checked this cycle '+Math.round(100*cn/NL)+'%',10,50);
+ct.update();ren.render(sc,cam)}
+requestAnimationFrame(frame);
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),h2=$('#v2'),sec2=$('#det'),R=3.8306,P=1,TT=.12,ZP=.24,HP=.55,SZ=2,NPIN=24,LC=NPIN*P,XS=11.5,V=1.25,PI=Math.PI;
+const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.6,roughness:.45},o)),lm=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.25,side:THREE.DoubleSide,depthWrite:false});
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));h2.prepend(ren.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x0f1a22);
+const cam=new THREE.PerspectiveCamera(40,1,.1,200);cam.position.set(2,5,19);
+const ct=new THREE.OrbitControls(cam,ren.domElement);ct.target.set(3.5,2,0);ct.enableDamping=true;
+sc.add(new THREE.HemisphereLight(0xcfe3f0,0x20150c,.95));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(5,12,10);sc.add(dl);
+const add=(g,m,x,y,z,p=sc)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
+/* plate: stadium with two pin holes */
+const sh=new THREE.Shape(),r=HP/2;sh.moveTo(-P/2,-r);sh.lineTo(P/2,-r);sh.absarc(P/2,0,r,-PI/2,PI/2,false);sh.lineTo(-P/2,r);sh.absarc(-P/2,0,r,PI/2,PI*1.5,false);
+[-P/2,P/2].forEach(x=>{const h=new THREE.Path();h.absarc(x,0,.11,0,PI*2,true);sh.holes.push(h)});
+const pg=new THREE.ExtrudeGeometry(sh,{depth:TT,bevelEnabled:false,curveSegments:10});pg.translate(0,0,-TT/2);
+const pinG=new THREE.CylinderGeometry(.1,.1,1.92,12);pinG.rotateX(PI/2);
+const plates=new THREE.InstancedMesh(pg,mat(0xffffff),NPIN*6),pins=new THREE.InstancedMesh(pinG,mat(0x59636a),NPIN*2),cot=new THREE.InstancedMesh(new THREE.BoxGeometry(.08,.3,.08),mat(0xd9822b),NPIN*4);sc.add(plates,pins,cot);
+/* sprockets: 24 teeth, five thin discs per strand sit in the gaps between the laced plates */
+const sprs=[-SZ,SZ].map(zc=>{const g=new THREE.Group();g.position.set(0,0,zc);sc.add(g);const tg=new THREE.BoxGeometry(.8,.52,.1),tm=new THREE.InstancedMesh(tg,mat(0x7b8790),24*5),m=new THREE.Matrix4(),q=new THREE.Quaternion(),v=new THREE.Vector3(),o=new THREE.Vector3(1,1,1);
+for(let k=0;k<5;k++){const z=(k-2)*ZP;const d=new THREE.CylinderGeometry(R-.5,R-.5,.1,40);d.rotateX(PI/2);add(d,mat(0x7b8790),0,0,z,g);for(let i=0;i<24;i++){const a=PI/12*i+PI/24;q.setFromAxisAngle(new THREE.Vector3(0,0,1),a);v.set((R-.5)*Math.cos(a),(R-.5)*Math.sin(a),z);m.compose(v,q,o);tm.setMatrixAt(k*24+i,m)}}g.add(tm);const sg=new THREE.CylinderGeometry(1.1,1.1,1.6,20);sg.rotateX(PI/2);add(sg,mat(0x56656f),0,0,0,g);return g});
+add(new THREE.CylinderGeometry(.5,.5,12,16).rotateX(PI/2),mat(0x3c4a54),0,0,0);
+/* sensors */
+const dk=mat(0x2c3a44,{metalness:.3}),SXs=XS-6*P;
+add(new THREE.BoxGeometry(1.2,.6,9.6),dk,SXs-.3,R+3.4,0);add(new THREE.PlaneGeometry(9.4,2.8).rotateY(PI/2),lm(0xff4030),SXs-.3,R+1.7,0);
+[-1,1].forEach(sd=>{add(new THREE.BoxGeometry(.8,.8,.8),dk,SXs+.3,R,sd*6.6);add(new THREE.PlaneGeometry(3.4,1.6).rotateY(PI/2),lm(0x4aa8ff),SXs+.3,R,sd*4.7);
+add(new THREE.PlaneGeometry(1.2,1.6).rotateY(PI/2),lm(0x4aa8ff),SXs+.3,R,sd*.6);const cn=add(new THREE.ConeGeometry(3,4.4,24,1,true),lm(0x3ddc84),-2,1.9,sd*5.3);cn.rotation.x=sd*PI/2;add(new THREE.BoxGeometry(.7,.7,.7),dk,-2,1.9,sd*7.6)});
+add(new THREE.BoxGeometry(.8,.8,1.2),dk,SXs+.3,R,0);
+/* state */
+const m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),v3=new THREE.Vector3(),s3=new THREE.Vector3(),ZA=new THREE.Vector3(0,0,1),col=new THREE.Color(),cg=new THREE.Color(0x9aa5ad),cb=new THREE.Color(0x7fd4ff),cr=new THREE.Color(0xff3b30),ca=new THREE.Color(0xffb020);
+let s=0,play=true,ts=10,fault=null,flag=false,last=performance.now(),tm=0,prevU=[],meas=[{L:100,R:100,rows:'■·■·■·'},{L:100,R:100,rows:'·■·■·■'}],prot={L:3,R:3},msg='',U=[],pp=[];
+const gs=()=>(Math.random()+Math.random()+Math.random()-1.5)*2;
+function pos(u){if(u<0)return[-R,u,PI/2];if(u<=6*P){const t=PI-u/P*PI/12;return[R*Math.cos(t),R*Math.sin(t),t-PI/2]}return[u-6*P,R,0]}
+const setH=(a,b)=>$('#hud2').innerHTML='<b>'+a+'</b><br>'+b;
+function rowsOf(j){return j%2?[1,3,5]:[0,2,4]}
+function reset(){fault=null;flag=false;msg='';meas=[{L:100,R:100,rows:'■·■·■·'},{L:100,R:100,rows:'·■·■·■'}];prot={L:3,R:3};setH('Chain running','Healthy. Inject a defect and watch which sensor catches it.')}
+function inj(type){if(fault)return;const j=Math.floor(Math.random()*22);fault={type,j,s:Math.random()<.5?0:1,side:Math.random()<.5?-1:1,eps:.02+Math.random()*.02,row:rowsOf(j)[Math.floor(Math.random()*3)]};setH('Defect injected','Type: '+['worn pin','broken plate','pin walk-out'][type]+'. Link, strand and side are hidden.')}
+function check(jm,jp){/* pin jp has just crossed the station; link jm is complete */
+ const Lm=[0,1].map(si=>{let L=100,Rr=100;if(fault&&fault.type==0&&fault.j==jm&&fault.s==si){L=100*(1+fault.eps*(fault.side<0?1:.55));Rr=100*(1+fault.eps*(fault.side>0?1:.55))}return{L:L+.15*gs(),R:Rr+.15*gs()}});
+ const brk=fault&&fault.type==1&&fault.j==jm;
+ [0,1].forEach(si=>{const rs=rowsOf(jm);let st='';for(let r=0;r<6;r++)st+=rs.includes(r)?((brk&&fault.s==si&&fault.row==r)?'✕':'■'):'·';meas[si]={L:Lm[si].L,R:Lm[si].R,rows:st}});
+ prot={L:3+.3*gs(),R:3+.3*gs()};let pw=null;if(fault&&fault.type==2&&fault.j==jp){const e=fault.side<0?'L':'R';prot[e]+=15;pw=e}
+ const w=fault?(fault.s?'B':'A'):'';let a='';
+ [0,1].forEach(si=>{const m=Lm[si],n=si?'B':'A';if(m.L>101.0||m.R>101.0||Math.abs(m.L-m.R)>.8)a='Pitch alarm, strand '+n+', link #'+jm+': left '+m.L.toFixed(1)+' mm, right '+m.R.toFixed(1)+' mm'+(Math.abs(m.L-m.R)>.8?' (sides differ by '+Math.abs(m.L-m.R).toFixed(1)+' mm: skew or one-sided pin wear)':'')+'. Side scanners.'});
+ if(brk&&!a)a='Plate row '+(fault.row+1)+' missing on strand '+w+', link #'+jm+'. Top scanner.';
+ if(pw&&!a)a='Pin #'+jp+' protrudes +15 mm on the '+(pw=='L'?'left':'right')+', strand '+w+'; cotter likely lost. Side scanner.';
+ if(a&&!flag){flag=true;msg=a;setH('ALARM',a+(fault&&fault.type==0?' Next: probe at the stop.':' Replace at the next stop.'))}}
+const MT=['Chain speed','Links on sprocket','Strand A pitch L / R','Strand B pitch L / R','Top scan A | B rows','Pin ends L / R','Status','Time scale'];$('#m2').innerHTML=MT.map((n,i)=>'<div><small>'+n+'</small><b id="dm'+i+'">-</b></div>').join('');const sv=(i,x)=>$('#dm'+i).textContent=x;
+$('#d2a').onclick=()=>inj(0);$('#d2b').onclick=()=>inj(1);$('#d2c').onclick=()=>inj(2);$('#d2R').onclick=reset;$('#d2P').onclick=e=>{play=!play;e.target.textContent=play?'Pause':'Play'};$('#d2S').onchange=e=>ts=+e.target.value;
+window.detResize=()=>{const w=h2.clientWidth,h=h2.clientHeight;if(!w)return;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};addEventListener('resize',window.detResize);window.detResize();reset();
+function frame(now){requestAnimationFrame(frame);if(sec2.hidden)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+if(play){const n=Math.ceil(dt*ts*V/.05),h=dt*ts*V/n;for(let k=0;k<n;k++){s+=h;for(let j=0;j<NPIN;j++){U[j]=(((j*P+s)%LC)+LC)%LC-7*P;const pu=prevU[j];if(pu!==undefined&&Math.abs(U[j]-pu)<2&&(pu-XS)*(U[j]-XS)<0)check((j-1+NPIN)%NPIN,j);prevU[j]=U[j]}}}
+else for(let j=0;j<NPIN;j++)U[j]=(((j*P+s)%LC)+LC)%LC-7*P;
+for(let j=0;j<NPIN;j++)pp[j]=pos(U[j]);
+let eng=0;for(let j=0;j<NPIN;j++){for(let si=0;si<2;si++){const zc=si?SZ:-SZ;let dz=0,cut=0;if(fault&&fault.type==2&&fault.j==j&&fault.s==si){dz=fault.side*.15}
+v3.set(pp[j][0],pp[j][1],zc+dz);q4.identity();s3.set(1,1,1);m4.compose(v3,q4,s3);pins.setMatrixAt(si*NPIN+j,m4);
+[-1,1].forEach((sd,e)=>{const hide=fault&&fault.type==2&&fault.j==j&&fault.s==si&&fault.side==sd;v3.set(pp[j][0],pp[j][1]+.18,zc+dz+sd*.93);s3.setScalar(hide?.001:1);m4.compose(v3,q4,s3);cot.setMatrixAt((si*NPIN+j)*2+e,m4)})}}
+for(let j=0;j<NPIN;j++){const j1=(j+1)%NPIN,a=pp[j],b=pp[j1],ok=Math.abs(U[j1]-U[j]-P)<.01,d=Math.hypot(b[0]-a[0],b[1]-a[1]),an=Math.atan2(b[1]-a[1],b[0]-a[0]),en=ok&&(U[j]+U[j1])/2>=0&&(U[j]+U[j1])/2<=6*P;if(en)eng++;
+ for(let si=0;si<2;si++){const zc=si?SZ:-SZ,rs=rowsOf(j);for(let qn=0;qn<3;qn++){const idx=(si*NPIN+j)*3+qn,rw=rs[qn];let sx=ok?d/P:.0001,dy=0,rz=an,cl=en?cb:cg;
+ if(fault&&fault.s==si&&fault.j==j){if(fault.type==0)sx*=1+fault.eps*3;if(fault.type==1&&fault.row==rw){dy=.3;rz+=.3}if(flag)cl=cr}
+ q4.setFromAxisAngle(ZA,rz);v3.set((a[0]+b[0])/2-dy*Math.sin(an),(a[1]+b[1])/2+dy*Math.cos(an),zc+(rw-2.5)*ZP);s3.set(sx,1,1);m4.compose(v3,q4,s3);plates.setMatrixAt(idx,m4);plates.setColorAt(idx,cl)}}}
+plates.instanceMatrix.needsUpdate=pins.instanceMatrix.needsUpdate=cot.instanceMatrix.needsUpdate=true;if(plates.instanceColor)plates.instanceColor.needsUpdate=true;
+sprs.forEach(g=>g.rotation.z=-s/P*PI/12);
+if(now-tm>150){tm=now;sv(0,(V*100).toFixed(0)+' mm/s');sv(1,String(eng));sv(2,meas[0].L.toFixed(1)+' / '+meas[0].R.toFixed(1)+' mm');sv(3,meas[1].L.toFixed(1)+' / '+meas[1].R.toFixed(1)+' mm');sv(4,meas[0].rows+' | '+meas[1].rows);sv(5,prot.L.toFixed(1)+' / '+prot.R.toFixed(1)+' mm');sv(6,flag?'ALARM':'Healthy');sv(7,ts+'×')}
+ct.update();ren.render(sc,cam)}
+requestAnimationFrame(frame);
+})();
+</script></body></html>
